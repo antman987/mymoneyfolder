@@ -343,29 +343,6 @@ section.panel .tasks{background:none;border:0;padding:0;border-radius:0}
 .hchip.on{border-color:var(--hc)}
 .hchip.on .he{background:var(--hc)}
 .hchip.on span:last-child{text-decoration:line-through;color:var(--muted)}
-.xl-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
-.xl-tabs{display:flex;gap:6px;flex-wrap:wrap}
-.xl-bar{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px 12px 0 0;padding:6px 8px;border-bottom:0}
-.xl-addr{min-width:64px;font-weight:700;font-size:.9rem;padding:6px 8px;background:var(--bg);border-radius:6px;text-align:center}
-.xl-fx{color:var(--muted);font-style:italic;font-weight:700}
-.xl-input{flex:1;min-width:0;padding:8px 10px;font-variant-numeric:normal}
-.xl-tools{display:flex;gap:6px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-top:0;border-bottom:0;padding:0 8px 8px}
-.xl-tools button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:5px 11px;cursor:pointer;font-size:.9rem;min-width:36px}
-.xl-tools button[aria-pressed="true"]{background:var(--ink);color:var(--btn-ink);border-color:var(--ink)}
-.xl-wrap{overflow:auto;max-height:min(68vh,720px);border:1px solid var(--line);border-radius:0 0 12px 12px;background:var(--surface);outline:none;-webkit-user-select:none;user-select:none}
-.xl-wrap:focus-visible{box-shadow:0 0 0 2px var(--accent)}
-table.xl{border-collapse:separate;border-spacing:0;font-size:.92rem;table-layout:fixed}
-table.xl th{position:sticky;top:0;z-index:2;background:var(--bg);color:var(--muted);font-weight:500;font-size:.8rem;height:30px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:108px;width:108px}
-table.xl tbody th{position:sticky;left:0;z-index:1;min-width:44px;width:44px;text-align:center}
-table.xl th.xl-corner{left:0;z-index:3;min-width:44px;width:44px}
-table.xl th.hl{color:var(--accent);background:color-mix(in srgb, var(--accent) 12%, var(--bg))}
-table.xl td{height:30px;max-width:108px;padding:0 8px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:cell}
-table.xl td.n{text-align:right}
-table.xl td.b{font-weight:700}
-table.xl td.e{color:var(--out);font-weight:600}
-table.xl td.in{background:color-mix(in srgb, var(--accent) 13%, transparent)}
-table.xl td.sel{box-shadow:inset 0 0 0 2px var(--accent)}
-.xl-help{margin-top:12px}
 .ovgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
 .ovgrid > *{margin:0 !important}
 .ovgrid .wide{grid-column:1/-1}
@@ -380,6 +357,11 @@ table.xl td.sel{box-shadow:inset 0 0 0 2px var(--accent)}
 .addmov-toggle{display:none}
 @media (min-width:821px){.movgrid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
 #segSoldi{margin-bottom:16px}
+.tx li.editable{cursor:pointer}
+.tx li.editable:hover .n{text-decoration:underline;text-underline-offset:3px}
+.tx li.editing{background:color-mix(in srgb, var(--accent) 12%, transparent);box-shadow:inset 3px 0 0 var(--accent)}
+.homelist .lname{background:none;border:0;padding:4px 0;text-align:left;cursor:pointer;font-size:.98rem;flex:1}
+.homelist .lname:hover{text-decoration:underline;text-underline-offset:3px}
 nav.tabs svg,.ls{display:none}
 .fab{display:none;position:fixed;right:18px;bottom:calc(84px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;border:0;background:var(--accent);color:#1C1C1E;font-size:2rem;font-weight:500;line-height:1;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.35);z-index:31;cursor:pointer}
 @media (max-width:700px){
@@ -414,13 +396,10 @@ nav.tabs svg,.ls{display:none}
   .mov-form{order:-1}
   .addmov-toggle{display:block;width:100%;background:none;border:0;padding:4px 0;text-align:left;font-weight:700;font-size:1.05rem;cursor:pointer;color:var(--accent)}
   .addmov h2{display:none}
+  .addmov.editing h2{display:block;margin:-22px 0 12px}
   .addmov:not(.open){padding:12px 16px}
   .addmov:not(.open) .addmov-body{display:none}
   .addmov.open .addmov-toggle{text-align:right;font-size:.9rem;font-weight:500;color:var(--muted);margin-bottom:4px}
-  table.xl th,table.xl td{min-width:100px;width:100px;max-width:100px}
-  table.xl tbody th,table.xl th.xl-corner{min-width:36px;width:36px}
-  .xl-input{font-size:16px}
-  .xl-help{font-size:.82rem}
   .hb-day .c{width:30px;height:30px}
   .seg{margin-bottom:12px}
   .notes{columns:2;column-gap:10px}
@@ -457,7 +436,6 @@ nav.tabs svg,.ls{display:none}
     <a href="#movimenti" data-view="movimenti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5h14.5a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5.5A2 2 0 0 1 3.5 18.5V6a2 2 0 0 1 2-2H17v3.5"/><path d="M16 14h.01"/></svg><span class="lf">Soldi</span><span class="ls">Soldi</span></a>
     <a href="#carte" data-view="carte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19"/><path d="M6.5 15h4"/></svg><span class="lf">Carte fedeltà</span><span class="ls">Carte</span></a>
     <a href="#agenda" data-view="agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/></svg><span class="lf">Agenda</span><span class="ls">Agenda</span></a>
-    <a href="#fogli" data-view="fogli"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M3.5 9h17M3.5 14.5h17M9.5 4v16"/></svg><span class="lf">Fogli</span><span class="ls">Fogli</span></a>
   </nav>
 
   <!-- ============ ACCESSO ============ -->
@@ -571,7 +549,9 @@ nav.tabs svg,.ls{display:none}
               <div class="full"><label for="fNote">Descrizione</label><input id="fNote" placeholder="Es. spesa al supermercato, bolletta luce" maxlength="80"></div>
             </div>
             <button class="primary" id="addBtn">Aggiungi uscita</button>
+            <div class="footer-actions" id="txEditActions" hidden><button class="link" id="txCancel">Annulla modifica</button><button class="link" id="txDelete">Elimina movimento</button></div>
             <div class="err" id="err" role="alert"></div>
+            <div class="footer-actions" style="margin-top:4px"><button class="link openLists">Gestisci categorie e conti</button></div>
           </div>
         </section>
       </div>
@@ -591,7 +571,7 @@ nav.tabs svg,.ls{display:none}
     </div>
     <section class="panel" aria-labelledby="hCat" style="max-width:760px">
       <h2 id="hCat">Spese per categoria</h2>
-      <p class="sub">Imposta un tetto mensile per tenere d’occhio ogni voce. Le barre diventano rosse quando lo superi.</p>
+      <p class="sub">Imposta un tetto mensile per tenere d’occhio ogni voce. Le barre diventano rosse quando lo superi. <button class="link openLists">Gestisci le categorie</button></p>
       <div id="cats"></div>
     </section>
   </main>
@@ -786,35 +766,6 @@ nav.tabs svg,.ls{display:none}
     <div id="nList"></div>
   </main>
 
-  <!-- ============ FOGLI ============ -->
-  <main id="v-fogli" hidden>
-    <div class="xl-head">
-      <div class="big" style="font-size:clamp(2rem,7vw,3.2rem)">Fogli</div>
-      <div class="xl-tabs" id="xlTabs" role="tablist" aria-label="Fogli"></div>
-    </div>
-    <div class="xl-bar">
-      <div class="xl-addr" id="xlAddr">A1</div>
-      <span class="xl-fx" aria-hidden="true">fx</span>
-      <input id="xlInput" class="xl-input" autocomplete="off" spellcheck="false" aria-label="Contenuto della cella" placeholder="Scrivi un valore o una formula, es. =SOMMA(B2:B5)">
-    </div>
-    <div class="xl-tools" role="toolbar" aria-label="Strumenti del foglio">
-      <button type="button" id="xlBold" title="Grassetto (Ctrl+B)"><b>G</b></button>
-      <button type="button" id="xlEur" title="Formato euro">€</button>
-      <button type="button" id="xlPct" title="Formato percentuale">%</button>
-      <button type="button" id="xlSum" title="Somma automatica">Σ Somma</button>
-      <button type="button" id="xlClear" title="Svuota le celle selezionate">Svuota</button>
-    </div>
-    <div class="xl-wrap" id="xlWrap" tabindex="0" aria-label="Griglia del foglio"><table class="xl" id="xlGrid"></table></div>
-    <div class="footer-actions xl-foot">
-      <button class="link" id="xlAddRows">+ 10 righe</button>
-      <button class="link" id="xlAddCol">+ 1 colonna</button>
-      <button class="link" id="xlCsv">Esporta in CSV</button>
-      <button class="link" id="xlRename">Rinomina foglio</button>
-      <button class="link" id="xlDel">Elimina foglio</button>
-    </div>
-    <p class="sub xl-help">Formule disponibili: SOMMA, MEDIA, MIN, MAX, CONTA.NUMERI, CONTA.VALORI, SE, ARROTONDA, ABS (anche con i nomi inglesi). Separa gli argomenti con il punto e virgola, es. =SE(B2&gt;100;"alto";"ok"). Mentre scrivi una formula, tocca una cella per inserirne il riferimento. Puoi incollare celle copiate da Excel o Google Fogli.</p>
-  </main>
-
   <div class="bottom" id="bottom">
     <span class="who" id="who"></span>
     <button class="link" id="exportBtn">Esporta movimenti in CSV</button>
@@ -824,6 +775,13 @@ nav.tabs svg,.ls{display:none}
     <button class="link themeBtn">Passa al tema chiaro</button>
     <button class="link" id="logoutBtn" hidden>Esci</button>
     <input type="file" id="restoreFile" accept="application/json,.json" hidden>
+  </div>
+</div>
+<div class="sheet" id="listsEd" hidden role="dialog" aria-modal="true" aria-labelledby="listsT">
+  <div class="sheet-in" style="max-width:560px">
+    <div class="ne-top"><h2 id="listsT" style="margin:0">Categorie e conti</h2><button class="cv-btn ne-done" id="listsDone">Fatto</button></div>
+    <p class="sub" style="margin:6px 0 4px">Aggiungi, rinomina (tocca il nome), riordina o togli le voci. Rinominando, anche i movimenti già registrati vengono aggiornati.</p>
+    <div id="listsBody"></div>
   </div>
 </div>
 <div class="sheet" id="homeEd" hidden role="dialog" aria-modal="true" aria-labelledby="homeEdT">
@@ -877,9 +835,9 @@ nav.tabs svg,.ls{display:none}
 
 <script>
 (function(){
-  const OUT_CATS = ["Casa e affitto","Spesa alimentare","Bollette","Trasporti","Salute","Ristoranti e bar","Svago","Abbigliamento","Regali","Risparmi e investimenti","Altro"];
-  const ACCOUNTS = ["Conto corrente","Carta","Contanti","Conto risparmio"];
-  const IN_CATS = ["Stipendio","Entrate extra","Rimborsi","Altro"];
+  const BASE_OUT = ["Casa e affitto","Spesa alimentare","Bollette","Trasporti","Salute","Ristoranti e bar","Svago","Abbigliamento","Regali","Risparmi e investimenti","Altro"];
+  const BASE_ACC = ["Conto corrente","Carta","Contanti","Conto risparmio"];
+  const BASE_IN = ["Stipendio","Entrate extra","Rimborsi","Altro"];
   const NW_DEFAULT_CATS = ["Conti correnti","Conti deposito","ETF","BTP e titoli di Stato","Azioni e fondi","Libretti postali","Buoni fruttiferi postali","Fondo pensione","Crypto","Immobili","Veicoli","Contanti","Mutui","Prestiti","Carte di credito"];
   const MIX_COLORS = ["#5BC08F","#E0B357","#6FA8DC","#C98BD8","#E57D70","#7CCFCF","#B9C26A","#D9A07A","#9AA5B8","#F2D27E"];
   const fmt = new Intl.NumberFormat("it-IT",{style:"currency",currency:"EUR"});
@@ -1145,7 +1103,7 @@ nav.tabs svg,.ls{display:none}
   $("undoBtn").addEventListener("click", ()=>{ if(undoFn){ undoFn(); undoFn = null; } $("toast").classList.remove("show"); });
 
   // ---------- Navigazione ----------
-  const VIEWS = ["panoramica","movimenti","budget","patrimonio","carte","agenda","abitudini","note","fogli"];
+  const VIEWS = ["panoramica","movimenti","budget","patrimonio","carte","agenda","abitudini","note"];
   const VIEW_GROUP = {budget:"movimenti", patrimonio:"movimenti", abitudini:"agenda", note:"agenda"};
   const MONTH_VIEWS = ["panoramica","movimenti","budget"], SOLDI_VIEWS = ["movimenti","budget","patrimonio"];
   function route(){
@@ -1166,6 +1124,7 @@ nav.tabs svg,.ls{display:none}
   window.addEventListener("hashchange", route);
 
   function renderAll(){
+    if(typeof refreshLists === "function" && $("listsEd")) try{ refreshLists(); }catch(e){}
     $("monthLabel").textContent = monthFmt.format(view);
     if(currentView === "panoramica") renderOverview();
     else if(currentView === "movimenti") renderMov();
@@ -1174,8 +1133,7 @@ nav.tabs svg,.ls{display:none}
     else if(currentView === "patrimonio") renderNW();
     else if(currentView === "agenda") renderAgenda();
     else if(currentView === "abitudini") renderHabits();
-    else if(currentView === "note") renderNotes();
-    else renderSheets();
+    else renderNotes();
   }
 
   // ================= MOVIMENTI =================
@@ -1201,7 +1159,7 @@ nav.tabs svg,.ls{display:none}
     const box = $("cats");
     const sums = {};
     for(const t of list) if(t.kind==="out") sums[t.cat] = (sums[t.cat]||0) + t.amount;
-    const cats = OUT_CATS.slice().sort((a,b)=>(sums[b]||0)-(sums[a]||0));
+    const cats = [...new Set(outCats().concat(Object.keys(sums)))].sort((a,b)=>(sums[b]||0)-(sums[a]||0));
     const max = Math.max(1, ...cats.map(c => Math.max(sums[c]||0, state.budgets[c]||0)));
     box.innerHTML = "";
     for(const c of cats){
@@ -1244,7 +1202,7 @@ nav.tabs svg,.ls{display:none}
     const ul = $("txList");
     ul.innerHTML = "";
     const fk = $("fltKind").value, fa = $("fltAcc").value;
-    const items = list.filter(t => (!fk || t.kind === fk) && (!fa || (t.acc || ACCOUNTS[0]) === fa) && (!q || (t.note||"").toLowerCase().includes(q) || t.cat.toLowerCase().includes(q)))
+    const items = list.filter(t => (!fk || t.kind === fk) && (!fa || (t.acc || accList()[0]) === fa) && (!q || (t.note||"").toLowerCase().includes(q) || t.cat.toLowerCase().includes(q)))
       .sort((a,b)=> b.date.localeCompare(a.date) || b.created - a.created);
     if(!items.length){
       const li = document.createElement("li");
@@ -1259,13 +1217,17 @@ nav.tabs svg,.ls{display:none}
       li.querySelector(".d b").textContent = d.getDate();
       li.querySelector(".d span").textContent = shortMonth.format(d);
       li.querySelector(".n").textContent = t.note || t.cat;
-      li.querySelector(".c").textContent = (t.note ? t.cat : (t.kind === "in" ? "Entrata" : "Uscita")) + " · " + (t.acc || ACCOUNTS[0]);
+      li.querySelector(".c").textContent = (t.note ? t.cat : (t.kind === "in" ? "Entrata" : "Uscita")) + " · " + (t.acc || accList()[0]);
       const a = li.querySelector(".amt");
       a.textContent = (t.kind === "in" ? "+" : "−") + fmt.format(t.amount);
       if(t.kind === "in") a.classList.add("i");
+      li.classList.add("editable"); if(editingTx === t) li.classList.add("editing");
+      li.title = "Tocca per modificare";
+      li.addEventListener("click", e => { if(!e.target.closest(".del")) editTx(t); });
       li.querySelector(".del").addEventListener("click", ()=>{
         const idx = state.tx.findIndex(x => x.id === t.id); if(idx < 0) return;
         const removed = state.tx.splice(idx,1)[0];
+        if(editingTx === removed) cancelEditTx();
         save(); renderAll();
         toast("Movimento eliminato", ()=>{ state.tx.push(removed); save(); renderAll(); });
       });
@@ -1294,14 +1256,45 @@ nav.tabs svg,.ls{display:none}
   }
 
   function fillCats(){
-    const sel = $("fCat"); const cats = kind === "in" ? IN_CATS : OUT_CATS;
-    sel.innerHTML = ""; for(const c of cats){ const o = document.createElement("option"); o.textContent = c; sel.appendChild(o); }
+    fillSelect($("fCat"), kind === "in" ? inCats() : outCats(), "＋ Nuova categoria…", "");
   }
   function setKind(k){
     kind = k;
     document.querySelectorAll("#v-movimenti .kind button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.kind === k)));
-    $("addBtn").textContent = k === "in" ? "Aggiungi entrata" : "Aggiungi uscita";
+    $("addBtn").textContent = editingTx ? "Salva modifiche" : (k === "in" ? "Aggiungi entrata" : "Aggiungi uscita");
     fillCats();
+  }
+  let editingTx = null;
+  function setSelValue(sel, v){
+    if(v && ![...sel.options].some(o => o.value === v)){ const o = document.createElement("option"); o.value = v; o.textContent = v; sel.appendChild(o); }
+    sel.value = v;
+  }
+  function openAddMov(){
+    const p = $("addMov");
+    if(!p.classList.contains("open")){ p.classList.add("open"); $("addMovToggle").setAttribute("aria-expanded","true"); $("addMovToggle").textContent = "Chiudi"; }
+  }
+  function editTx(t){
+    editingTx = t;
+    setKind(t.kind);
+    $("fAmount").value = toInput(t.amount);
+    setSelValue($("fCat"), t.cat);
+    $("fDate").value = t.date;
+    setSelValue($("fAcc"), t.acc || accList()[0]);
+    $("fNote").value = t.note || "";
+    $("hAdd").textContent = "Modifica movimento"; $("addMov").classList.add("editing");
+    $("txEditActions").hidden = false; $("err").textContent = "";
+    openAddMov();
+    renderTx(monthTx(ym(view)));
+    $("addMov").scrollIntoView({behavior:"smooth", block:"start"});
+    $("fAmount").focus({preventScroll:true});
+  }
+  function cancelEditTx(){
+    editingTx = null;
+    $("fAmount").value = ""; $("fNote").value = ""; $("fDate").value = todayISO(); $("fAcc").value = accList()[0];
+    $("hAdd").textContent = "Nuovo movimento"; $("addMov").classList.remove("editing");
+    $("txEditActions").hidden = true; $("err").textContent = "";
+    setKind(kind);
+    if(currentView === "movimenti") renderTx(monthTx(ym(view)));
   }
   function addTx(){
     const amount = parseAmount($("fAmount").value);
@@ -1309,8 +1302,17 @@ nav.tabs svg,.ls{display:none}
     if(!isFinite(amount) || amount <= 0){ $("err").textContent = "Inserisci un importo maggiore di zero, ad esempio 24,50."; $("fAmount").focus(); return; }
     if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){ $("err").textContent = "Scegli una data."; $("fDate").focus(); return; }
     $("err").textContent = "";
-    state.tx.push({id:uid(), kind, amount, cat:$("fCat").value, date, note:$("fNote").value.trim(), acc:$("fAcc").value, created:Date.now()});
-    $("fAmount").value = ""; $("fNote").value = "";
+    const data = {kind, amount, cat:$("fCat").value, date, note:$("fNote").value.trim(), acc:$("fAcc").value};
+    if(editingTx){
+      const t = editingTx, before = Object.assign({}, t);
+      if(!state.tx.includes(t)){ cancelEditTx(); return; }
+      Object.assign(t, data);
+      cancelEditTx();
+      toast("Movimento aggiornato", ()=>{ Object.assign(t, before); save(); renderAll(); });
+    } else {
+      state.tx.push(Object.assign({id:uid(), created:Date.now()}, data));
+      $("fAmount").value = ""; $("fNote").value = "";
+    }
     const [y,m] = date.split("-").map(Number);
     view = new Date(y, m-1, 1);
     save(); renderAll();
@@ -1646,7 +1648,7 @@ nav.tabs svg,.ls{display:none}
       li.querySelector(".d b").textContent = d.getDate();
       li.querySelector(".d span").textContent = shortMonth.format(d);
       li.querySelector(".n").textContent = t.note || t.cat;
-      li.querySelector(".c").textContent = (t.note ? t.cat : (t.kind === "in" ? "Entrata" : "Uscita")) + " · " + (t.acc || ACCOUNTS[0]);
+      li.querySelector(".c").textContent = (t.note ? t.cat : (t.kind === "in" ? "Entrata" : "Uscita")) + " · " + (t.acc || accList()[0]);
       const a = li.querySelector(".amt"); a.textContent = (t.kind === "in" ? "+" : "−") + fmt.format(t.amount); if(t.kind === "in") a.classList.add("i");
       ul.appendChild(li);
     });
@@ -1685,7 +1687,7 @@ nav.tabs svg,.ls{display:none}
     });
 
     applyHome();
-    $("ovEmpty").hidden = !!(state.tx.length || state.nw.length || state.cards.length || state.tasks.length || state.notes.length || state.habits.length || state.sheets.some(x => Object.keys(x.cells).length));
+    $("ovEmpty").hidden = !!(state.tx.length || state.nw.length || state.cards.length || state.tasks.length || state.notes.length || state.habits.length);
   }
 
   // ================= SIMULAZIONE =================
@@ -1985,15 +1987,6 @@ nav.tabs svg,.ls{display:none}
       tx, nw, nwHist: hist,
       budgets: {"Spesa alimentare":280, "Ristoranti e bar":80, "Svago":60, "Trasporti":70},
       goals: [],
-      sheets: [{id:uid(), name:"Spese vacanza", rows:30, cols:8,
-        cells:{A1:"Voce", B1:"Costo", C1:"Persone", D1:"A testa",
-          A2:"Volo", B2:"420", C2:"2", D2:"=B2/C2",
-          A3:"Hotel 6 notti", B3:"780", C3:"2", D3:"=B3/C3",
-          A4:"Auto a noleggio", B4:"210", C4:"2", D4:"=B4/C4",
-          A5:"Cene", B5:"300", C5:"2", D5:"=B5/C5",
-          A7:"Totale", B7:"=SOMMA(B2:B5)", D7:"=SOMMA(D2:D5)",
-          A8:"Budget", B8:"1.500 €", A9:"Margine", B9:"=B8-B7", C9:'=SE(B9>=0;"ok";"sforato")'},
-        fmt:{A1:{b:1}, B1:{b:1}, C1:{b:1}, D1:{b:1}, A7:{b:1}, B7:{b:1, f:"eur"}, D7:{b:1, f:"eur"}, B2:{f:"eur"}, B3:{f:"eur"}, B4:{f:"eur"}, B5:{f:"eur"}, D2:{f:"eur"}, D3:{f:"eur"}, D4:{f:"eur"}, D5:{f:"eur"}, B8:{f:"eur"}, B9:{f:"eur"}}}],
       habits: (()=>{
         const mk = (name, emoji, color, freq, extra, pr) => {
           const h = Object.assign({id:uid(), name, emoji, color, freq, days:[0,1,2,3,4], target:3, log:{}, createdDay:addDays(todayISO(), -84), created:Date.now()}, extra);
@@ -2040,7 +2033,7 @@ nav.tabs svg,.ls{display:none}
     toast("Dati di esempio caricati: puoi azzerarli dal fondo della pagina");
   }
   function resetAll(){
-    if(!confirm("Vuoi davvero cancellare tutti i movimenti, le carte, il patrimonio, l’agenda, le abitudini, le note e i fogli? L’operazione non si può annullare. Ti conviene prima scaricare un backup.")) return;
+    if(!confirm("Vuoi davvero cancellare tutti i movimenti, le carte, il patrimonio, l’agenda, le abitudini e le note? L’operazione non si può annullare. Ti conviene prima scaricare un backup.")) return;
     state = normalize({}); save(); renderAll();
     toast("Tutti i dati sono stati cancellati");
   }
@@ -2814,357 +2807,103 @@ nav.tabs svg,.ls{display:none}
     $("hHabitForm").scrollIntoView({behavior:"smooth", block:"start"}); $("hbName").focus({preventScroll:true});
   }
 
-  // ================= FOGLI (mini foglio di calcolo) =================
-  const XL = (()=>{
-    class FErr { constructor(code){ this.code = code; } }
-    function colName(i){ let s = ""; i++; while(i > 0){ const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; }
-    function colIndex(n){ let x = 0; for(const ch of n) x = x * 26 + (ch.charCodeAt(0) - 64); return x - 1; }
-    function parseRef(r){ const m = /^\$?([A-Z]{1,2})\$?(\d+)$/.exec(String(r).toUpperCase()); return m ? {c: colIndex(m[1]), r: Number(m[2]) - 1} : null; }
-    const addr = (c, r) => colName(c) + (r + 1);
-    function literal(raw){
-      const t = String(raw).trim(); if(t === "") return "";
-      let s = t.replace(/\s/g, ""), pct = false;
-      if(/%$/.test(s)){ pct = true; s = s.slice(0, -1); }
-      s = s.replace(/^€|€$/g, "");
-      if(/^[-+]?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) s = s.replace(/\./g, "").replace(",", ".");
-      else if(/^[-+]?\d*,\d+$/.test(s)) s = s.replace(",", ".");
-      else if(!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(s)) return t;
-      let n = Number(s); if(!isFinite(n)) return t;
-      return pct ? n / 100 : n;
-    }
-    function tokenize(src){
-      const out = []; let i = 0;
-      while(i < src.length){
-        const rest = src.slice(i); let m;
-        if(/^\s/.test(rest)){ i++; continue; }
-        if((m = /^[A-Za-z][A-Za-z0-9.]*(?=\s*\()/.exec(rest))){ out.push({t:"fn", v:m[0].toUpperCase()}); i += m[0].length; continue; }
-        if((m = /^\$?[A-Za-z]{1,2}\$?\d+(?::\$?[A-Za-z]{1,2}\$?\d+)?/.exec(rest))){ out.push({t:"ref", v:m[0].toUpperCase().replace(/\$/g, "")}); i += m[0].length; continue; }
-        if((m = /^(VERO|FALSO|TRUE|FALSE)\b/i.exec(rest))){ out.push({t:"bool", v:/^(VERO|TRUE)$/i.test(m[0])}); i += m[0].length; continue; }
-        if((m = /^(\d+(?:[.,]\d+)?|[.,]\d+)/.exec(rest))){ out.push({t:"num", v:Number(m[0].replace(",", "."))}); i += m[0].length; continue; }
-        if((m = /^"([^"]*)"/.exec(rest))){ out.push({t:"str", v:m[1]}); i += m[0].length; continue; }
-        if((m = /^(<=|>=|<>|[-+*/^()<>=;,&%])/.exec(rest))){ out.push({t:"op", v:m[0]}); i += m[0].length; continue; }
-        throw new FErr("#ERRORE!");
-      }
-      return out;
-    }
-    function parse(toks){
-      let p = 0;
-      const peek = () => toks[p], isOp = v => toks[p] && toks[p].t === "op" && toks[p].v === v;
-      const expect = v => { if(!isOp(v)) throw new FErr("#ERRORE!"); p++; };
-      const CMP = ["=","<>","<",">","<=",">="];
-      function cmp(){ let l = cat(); while(peek() && peek().t === "op" && CMP.includes(peek().v)){ const o = toks[p++].v; l = {k:"bin", o, l, r:cat()}; } return l; }
-      function cat(){ let l = add(); while(isOp("&")){ p++; l = {k:"bin", o:"&", l, r:add()}; } return l; }
-      function add(){ let l = mul(); while(isOp("+") || isOp("-")){ const o = toks[p++].v; l = {k:"bin", o, l, r:mul()}; } return l; }
-      function mul(){ let l = pow(); while(isOp("*") || isOp("/")){ const o = toks[p++].v; l = {k:"bin", o, l, r:pow()}; } return l; }
-      function pow(){ const l = un(); if(isOp("^")){ p++; return {k:"bin", o:"^", l, r:pow()}; } return l; }
-      function un(){ if(isOp("-")){ p++; return {k:"neg", e:un()}; } if(isOp("+")){ p++; return un(); } return post(); }
-      function post(){ let e = prim(); while(isOp("%")){ p++; e = {k:"pct", e}; } return e; }
-      function prim(){
-        const t = toks[p++]; if(!t) throw new FErr("#ERRORE!");
-        if(t.t === "num") return {k:"num", v:t.v};
-        if(t.t === "str") return {k:"str", v:t.v};
-        if(t.t === "bool") return {k:"bool", v:t.v};
-        if(t.t === "ref") return t.v.includes(":") ? {k:"range", v:t.v} : {k:"ref", v:t.v};
-        if(t.t === "fn"){ expect("("); const args = []; if(!isOp(")")){ args.push(cmp()); while(isOp(";") || isOp(",")){ p++; args.push(cmp()); } } expect(")"); return {k:"fn", n:t.v, args}; }
-        if(t.t === "op" && t.v === "("){ const e = cmp(); expect(")"); return e; }
-        throw new FErr("#ERRORE!");
-      }
-      const e = cmp(); if(p < toks.length) throw new FErr("#ERRORE!"); return e;
-    }
-    const FN = {SOMMA:"SUM", SUM:"SUM", MEDIA:"AVG", AVERAGE:"AVG", MIN:"MIN", MAX:"MAX", "CONTA.NUMERI":"COUNT", COUNT:"COUNT", "CONTA.VALORI":"COUNTA", COUNTA:"COUNTA", SE:"IF", IF:"IF", ARROTONDA:"ROUND", ROUND:"ROUND", ABS:"ABS"};
-    function evaluator(sh){
-      const cache = new Map(), visiting = new Set();
-      function cell(c, r){
-        const a = addr(c, r);
-        if(cache.has(a)) return cache.get(a);
-        const raw = sh.cells[a]; let v;
-        if(raw == null || raw === "") v = "";
-        else if(raw[0] === "=" && raw.length > 1){
-          if(visiting.has(a)) return new FErr("#CICLO!");
-          visiting.add(a);
-          try{ v = ev(parse(tokenize(raw.slice(1)))); if(Array.isArray(v)) v = v.length ? v[0] : ""; }
-          catch(e){ v = e instanceof FErr ? e : new FErr("#ERRORE!"); }
-          visiting.delete(a);
-        } else v = literal(raw);
-        cache.set(a, v); return v;
-      }
-      const chk = v => { if(v instanceof FErr) throw v; return v; };
-      function refv(s){ const q = parseRef(s); if(!q) throw new FErr("#RIF!"); return chk(cell(q.c, q.r)); }
-      function rangev(s){
-        const [x, y] = s.split(":").map(parseRef); if(!x || !y) throw new FErr("#RIF!");
-        const out = [];
-        for(let r = Math.min(x.r, y.r); r <= Math.max(x.r, y.r); r++) for(let c = Math.min(x.c, y.c); c <= Math.max(x.c, y.c); c++) out.push(chk(cell(c, r)));
-        return out;
-      }
-      function num(v){
-        if(v === "" || v == null) return 0;
-        if(typeof v === "number") return v;
-        if(typeof v === "boolean") return v ? 1 : 0;
-        const n = literal(v); if(typeof n === "number") return n;
-        throw new FErr("#VALORE!");
-      }
-      function nums(args){
-        const out = [];
-        args.forEach(a => {
-          if(a.k === "range") rangev(a.v).forEach(v => { if(typeof v === "number") out.push(v); });
-          else if(a.k === "ref"){ const v = refv(a.v); if(typeof v === "number") out.push(v); }
-          else out.push(num(ev(a)));
+  // ================= CATEGORIE E CONTI PERSONALIZZABILI =================
+  const LIST_DEFS = {
+    out: {key:"outCats", base:BASE_OUT, title:"Categorie di uscita", ph:"Es. Animali, Palestra, Figli"},
+    in:  {key:"inCats",  base:BASE_IN,  title:"Categorie di entrata", ph:"Es. Affitto incassato, Dividendi"},
+    acc: {key:"accs",    base:BASE_ACC, title:"Conti e metodi di pagamento", ph:"Es. Carta Visa, PayPal, Satispay"}
+  };
+  function getList(t){ const d = LIST_DEFS[t], v = state.prefs[d.key]; return Array.isArray(v) && v.length ? v.slice() : d.base.slice(); }
+  function setList(t, arr){ state.prefs[LIST_DEFS[t].key] = arr; save(); refreshLists(); renderAll(); }
+  const outCats = () => getList("out"), inCats = () => getList("in"), accList = () => getList("acc");
+  const NEW = "__nuovo__";
+  function fillSelect(sel, items, newLabel, keep){
+    const cur = keep !== undefined ? keep : sel.value;
+    sel.innerHTML = "";
+    items.forEach(v => { const o = document.createElement("option"); o.value = v; o.textContent = v; sel.appendChild(o); });
+    if(cur && cur !== NEW && !items.includes(cur)){ const o = document.createElement("option"); o.value = cur; o.textContent = cur; sel.appendChild(o); }
+    if(newLabel){ const o = document.createElement("option"); o.value = NEW; o.textContent = newLabel; sel.appendChild(o); }
+    if(cur && cur !== NEW) sel.value = cur;
+  }
+  function refreshLists(){
+    fillSelect($("fCat"), kind === "in" ? inCats() : outCats(), "＋ Nuova categoria…");
+    fillSelect($("fAcc"), accList(), "＋ Nuovo conto…");
+    const fa = $("fltAcc"), fv = fa.value;
+    fa.innerHTML = '<option value="">Tutti i conti</option>';
+    const used = [...new Set(state.tx.map(t => t.acc || accList()[0]))];
+    [...new Set(accList().concat(used))].forEach(a => { const o = document.createElement("option"); o.value = a; o.textContent = a; fa.appendChild(o); });
+    fa.value = [...fa.options].some(o => o.value === fv) ? fv : "";
+    fillSelect($("tCat"), outCats(), null, $("tCat").value || "Bollette");
+  }
+  function askNew(t, sel){
+    const d = LIST_DEFS[t];
+    const n = (prompt(t === "acc" ? "Nome del nuovo conto o metodo di pagamento:" : "Nome della nuova categoria:", "") || "").trim().slice(0, 40);
+    if(!n){ refreshLists(); return; }
+    const list = getList(t), ex = list.find(x => x.toLowerCase() === n.toLowerCase());
+    if(!ex) setList(t, list.concat(n)); else refreshLists();
+    sel.value = ex || n;
+    toast(ex ? "«" + ex + "» esiste già: l’ho selezionata" : "Aggiunta «" + n + "»");
+  }
+  function renderListsEd(){
+    const box = $("listsBody"); box.innerHTML = "";
+    ["out","in","acc"].forEach(t => {
+      const d = LIST_DEFS[t], list = getList(t);
+      const h = document.createElement("h3"); h.className = "agroup"; h.textContent = d.title; box.appendChild(h);
+      const ul = document.createElement("ul"); ul.className = "homelist";
+      list.forEach((v, i) => {
+        const li = document.createElement("li");
+        li.innerHTML = '<button class="linklike lname"></button><div class="hl-btns"><button class="del" aria-label="Sposta su">↑</button><button class="del" aria-label="Elimina">×</button></div>';
+        li.querySelector(".lname").textContent = v;
+        li.querySelector(".lname").title = "Tocca per rinominare";
+        li.querySelector(".lname").addEventListener("click", ()=>{
+          const n = (prompt("Nuovo nome per «" + v + "»:", v) || "").trim().slice(0, 40);
+          if(!n || n === v) return;
+          if(list.some((x, j) => j !== i && x.toLowerCase() === n.toLowerCase())){ toast("Esiste già «" + n + "»"); return; }
+          const nl = list.slice(); nl[i] = n;
+          const moved = renameEverywhere(t, v, n);
+          setList(t, nl); renderListsEd();
+          toast("Rinominata" + (moved ? ", aggiornati " + moved + (moved === 1 ? " elemento" : " elementi") : ""));
         });
-        return out;
-      }
-      function ev(n){
-        switch(n.k){
-          case "num": case "str": case "bool": return n.v;
-          case "ref": return refv(n.v);
-          case "range": return rangev(n.v);
-          case "neg": return -num(ev(n.e));
-          case "pct": return num(ev(n.e)) / 100;
-          case "bin": {
-            const a = ev(n.l), b = ev(n.r);
-            if(n.o === "&") return show(a) + show(b);
-            if(["=","<>","<",">","<=",">="].includes(n.o)){
-              const numeric = typeof a === "number" || typeof b === "number";
-              const A = numeric ? num(a) : String(a).toLowerCase(), B = numeric ? num(b) : String(b).toLowerCase();
-              return n.o === "=" ? A === B : n.o === "<>" ? A !== B : n.o === "<" ? A < B : n.o === ">" ? A > B : n.o === "<=" ? A <= B : A >= B;
-            }
-            const x = num(a), y = num(b);
-            if(n.o === "+") return x + y; if(n.o === "-") return x - y; if(n.o === "*") return x * y;
-            if(n.o === "^") return Math.pow(x, y);
-            if(y === 0) throw new FErr("#DIV/0!"); return x / y;
-          }
-          case "fn": {
-            const F = FN[n.n]; if(!F) throw new FErr("#NOME?");
-            const args = n.args;
-            if(F === "IF"){ const c = ev(args[0]); const t = typeof c === "boolean" ? c : num(c) !== 0; return t ? (args[1] ? ev(args[1]) : true) : (args[2] ? ev(args[2]) : false); }
-            if(F === "ROUND"){ const x = num(ev(args[0])), d = args[1] ? num(ev(args[1])) : 0, f = Math.pow(10, d); return Math.round(x * f) / f; }
-            if(F === "ABS") return Math.abs(num(ev(args[0])));
-            if(F === "COUNTA"){ let k = 0; args.forEach(a => { if(a.k === "range") k += rangev(a.v).filter(v => v !== "").length; else if(ev(a) !== "") k++; }); return k; }
-            const xs = nums(args);
-            if(F === "SUM") return xs.reduce((s, x) => s + x, 0);
-            if(F === "AVG"){ if(!xs.length) throw new FErr("#DIV/0!"); return xs.reduce((s, x) => s + x, 0) / xs.length; }
-            if(F === "MIN") return xs.length ? Math.min(...xs) : 0;
-            if(F === "MAX") return xs.length ? Math.max(...xs) : 0;
-            if(F === "COUNT") return xs.length;
-          }
-        }
-        throw new FErr("#ERRORE!");
-      }
-      return cell;
-    }
-    const nf = new Intl.NumberFormat("it-IT", {maximumFractionDigits: 6});
-    const pf = new Intl.NumberFormat("it-IT", {style:"percent", maximumFractionDigits: 2});
-    function show(v, f){
-      if(v instanceof FErr) return v.code;
-      if(typeof v === "boolean") return v ? "VERO" : "FALSO";
-      if(typeof v === "number"){
-        const x = Math.abs(v) < 1e-12 ? 0 : v;
-        if(f === "eur") return fmt.format(x);
-        if(f === "pct") return pf.format(x);
-        return nf.format(Math.round(x * 1e9) / 1e9);
-      }
-      return v == null ? "" : String(v);
-    }
-    return {FErr, colName, parseRef, addr, literal, evaluator, show};
-  })();
-
-  let xlActive = "", xlSel = {c:0, r:0}, xlAnchor = {c:0, r:0}, xlEditOrig = null, xlDrag = false, xlCell = null;
-  const xlSheet = () => state.sheets.find(s => s.id === xlActive) || state.sheets[0];
-  function xlNewSheet(name){
-    const s = {id:uid(), name: name || ("Foglio " + (state.sheets.length + 1)), cells:{}, fmt:{}, rows:30, cols:8};
-    state.sheets.push(s); return s;
-  }
-  function xlRange(){ return {c1:Math.min(xlSel.c, xlAnchor.c), c2:Math.max(xlSel.c, xlAnchor.c), r1:Math.min(xlSel.r, xlAnchor.r), r2:Math.max(xlSel.r, xlAnchor.r)}; }
-  function xlEach(fn){ const g = xlRange(); for(let r = g.r1; r <= g.r2; r++) for(let c = g.c1; c <= g.c2; c++) fn(c, r); }
-
-  function renderSheets(){
-    if(!state.sheets.length){ xlNewSheet("Foglio 1"); }
-    if(!state.sheets.some(s => s.id === xlActive)) xlActive = state.sheets[0].id;
-    const sh = xlSheet();
-    const tabs = $("xlTabs"); tabs.innerHTML = "";
-    state.sheets.forEach(s => {
-      const b = document.createElement("button"); b.className = "fchip"; b.textContent = s.name; b.setAttribute("role","tab");
-      b.setAttribute("aria-selected", String(s.id === xlActive)); b.setAttribute("aria-pressed", String(s.id === xlActive));
-      b.addEventListener("click", ()=>{ xlCommit(); xlActive = s.id; xlSel = {c:0, r:0}; xlAnchor = {c:0, r:0}; renderSheets(); });
-      b.addEventListener("dblclick", xlRenameSheet);
-      tabs.appendChild(b);
+        const [up, del] = li.querySelectorAll(".hl-btns button");
+        up.disabled = i === 0;
+        up.addEventListener("click", ()=>{ const nl = list.slice(); [nl[i-1], nl[i]] = [nl[i], nl[i-1]]; setList(t, nl); renderListsEd(); });
+        del.disabled = list.length < 2;
+        del.addEventListener("click", ()=>{
+          setList(t, list.filter((_, j) => j !== i)); renderListsEd();
+          toast("Tolta «" + v + "» dall’elenco. I movimenti già registrati la mantengono", ()=>{ setList(t, list); renderListsEd(); });
+        });
+        ul.appendChild(li);
+      });
+      box.appendChild(ul);
+      const row = document.createElement("div"); row.className = "taskline"; row.style.margin = "8px 0 4px";
+      row.innerHTML = '<input maxlength="40"><button class="primary" style="width:auto;margin:0;padding:0 16px">Aggiungi</button>';
+      const inp = row.querySelector("input"); inp.placeholder = d.ph; inp.setAttribute("aria-label", "Aggiungi a " + d.title);
+      const add = ()=>{
+        const n = inp.value.trim().slice(0, 40); if(!n) return;
+        if(getList(t).some(x => x.toLowerCase() === n.toLowerCase())){ toast("Esiste già «" + n + "»"); return; }
+        setList(t, getList(t).concat(n)); renderListsEd();
+        const ni = $("listsBody").querySelectorAll(".taskline input")[["out","in","acc"].indexOf(t)]; if(ni) ni.focus();
+      };
+      row.querySelector("button").addEventListener("click", add);
+      inp.addEventListener("keydown", e => { if(e.key === "Enter") add(); });
+      box.appendChild(row);
     });
-    const add = document.createElement("button"); add.className = "fchip"; add.textContent = "+"; add.setAttribute("aria-label","Nuovo foglio");
-    add.addEventListener("click", ()=>{ xlCommit(); const s = xlNewSheet(); xlActive = s.id; save(); renderSheets(); });
-    tabs.appendChild(add);
-
-    xlSel.c = Math.min(xlSel.c, sh.cols - 1); xlSel.r = Math.min(xlSel.r, sh.rows - 1);
-    xlAnchor.c = Math.min(xlAnchor.c, sh.cols - 1); xlAnchor.r = Math.min(xlAnchor.r, sh.rows - 1);
-    xlCell = XL.evaluator(sh);
-    const t = $("xlGrid"); t.innerHTML = "";
-    const thead = document.createElement("thead"), hr = document.createElement("tr");
-    const corner = document.createElement("th"); corner.className = "xl-corner"; hr.appendChild(corner);
-    for(let c = 0; c < sh.cols; c++){ const th = document.createElement("th"); th.textContent = XL.colName(c); th.dataset.c = c; hr.appendChild(th); }
-    thead.appendChild(hr); t.appendChild(thead);
-    const tb = document.createElement("tbody");
-    for(let r = 0; r < sh.rows; r++){
-      const tr = document.createElement("tr");
-      const th = document.createElement("th"); th.textContent = r + 1; th.dataset.r = r; tr.appendChild(th);
-      for(let c = 0; c < sh.cols; c++){
-        const a = XL.addr(c, r), td = document.createElement("td"), f = sh.fmt[a] || {};
-        td.dataset.c = c; td.dataset.r = r;
-        const raw = sh.cells[a];
-        if(raw != null && raw !== ""){
-          const v = xlCell(c, r);
-          td.textContent = XL.show(v, f.f);
-          if(typeof v === "number") td.classList.add("n");
-          if(v instanceof XL.FErr){ td.classList.add("e"); td.title = v.code === "#DIV/0!" ? "Divisione per zero" : v.code === "#CICLO!" ? "La formula fa riferimento a sé stessa" : v.code === "#NOME?" ? "Funzione non riconosciuta" : "Formula non valida"; }
-        }
-        if(f.b) td.classList.add("b");
-        tr.appendChild(td);
+  }
+  function renameEverywhere(t, from, to){
+    let n = 0;
+    if(t === "acc") state.tx.forEach(x => { if((x.acc || BASE_ACC[0]) === from){ x.acc = to; n++; } });
+    else {
+      const kd = t === "out" ? "out" : "in";
+      state.tx.forEach(x => { if(x.kind === kd && x.cat === from){ x.cat = to; n++; } });
+      if(t === "out"){
+        if(state.budgets[from] != null){ state.budgets[to] = state.budgets[from]; delete state.budgets[from]; }
+        state.tasks.forEach(x => { if(x.cat === from){ x.cat = to; n++; } });
       }
-      tb.appendChild(tr);
     }
-    t.appendChild(tb);
-    xlPaintSel();
+    return n;
   }
-  function xlPaintSel(){
-    const g = xlRange();
-    document.querySelectorAll("#xlGrid td").forEach(td => {
-      const c = +td.dataset.c, r = +td.dataset.r;
-      td.classList.toggle("in", c >= g.c1 && c <= g.c2 && r >= g.r1 && r <= g.r2 && (g.c1 !== g.c2 || g.r1 !== g.r2));
-      td.classList.toggle("sel", c === xlSel.c && r === xlSel.r);
-    });
-    document.querySelectorAll("#xlGrid thead th[data-c]").forEach(th => th.classList.toggle("hl", +th.dataset.c >= g.c1 && +th.dataset.c <= g.c2));
-    document.querySelectorAll("#xlGrid tbody th").forEach(th => th.classList.toggle("hl", +th.dataset.r >= g.r1 && +th.dataset.r <= g.r2));
-    const a = XL.addr(xlSel.c, xlSel.r);
-    $("xlAddr").textContent = (g.c1 !== g.c2 || g.r1 !== g.r2) ? XL.addr(g.c1, g.r1) + ":" + XL.addr(g.c2, g.r2) : a;
-    if(document.activeElement !== $("xlInput")){ $("xlInput").value = xlSheet().cells[a] || ""; xlEditOrig = null; }
-    const f = xlSheet().fmt[a] || {};
-    $("xlBold").setAttribute("aria-pressed", String(!!f.b)); $("xlEur").setAttribute("aria-pressed", String(f.f === "eur")); $("xlPct").setAttribute("aria-pressed", String(f.f === "pct"));
-  }
-  function xlScrollIntoView(){
-    const td = document.querySelector('#xlGrid td[data-c="' + xlSel.c + '"][data-r="' + xlSel.r + '"]');
-    if(!td) return;
-    const w = $("xlWrap"), head = 32, left = 44;
-    if(td.offsetTop - head < w.scrollTop) w.scrollTop = td.offsetTop - head;
-    else if(td.offsetTop + td.offsetHeight > w.scrollTop + w.clientHeight) w.scrollTop = td.offsetTop + td.offsetHeight - w.clientHeight;
-    if(td.offsetLeft - left < w.scrollLeft) w.scrollLeft = td.offsetLeft - left;
-    else if(td.offsetLeft + td.offsetWidth > w.scrollLeft + w.clientWidth) w.scrollLeft = td.offsetLeft + td.offsetWidth - w.clientWidth;
-  }
-  function xlSelect(c, r, extend){
-    const sh = xlSheet();
-    c = Math.max(0, Math.min(sh.cols - 1, c)); r = Math.max(0, Math.min(sh.rows - 1, r));
-    xlSel = {c, r}; if(!extend) xlAnchor = {c, r};
-    xlPaintSel(); xlScrollIntoView();
-  }
-  function xlSetRaw(a, raw){
-    const sh = xlSheet();
-    raw = String(raw);
-    if(raw.trim() === ""){ delete sh.cells[a]; return; }
-    sh.cells[a] = raw;
-    if(raw[0] !== "=" && typeof XL.literal(raw) === "number"){
-      if(/€/.test(raw)) sh.fmt[a] = Object.assign({}, sh.fmt[a], {f:"eur"});
-      else if(/%\s*$/.test(raw)) sh.fmt[a] = Object.assign({}, sh.fmt[a], {f:"pct"});
-    }
-  }
-  function xlCommit(){
-    const inp = $("xlInput");
-    if(xlEditOrig === null) return false;
-    const a = XL.addr(xlSel.c, xlSel.r);
-    const changed = inp.value !== xlEditOrig;
-    xlEditOrig = null;
-    if(changed){ xlSetRaw(a, inp.value); save(); renderSheets(); }
-    return changed;
-  }
-  function xlStartEdit(initial){
-    const inp = $("xlInput");
-    const raw = xlSheet().cells[XL.addr(xlSel.c, xlSel.r)] || "";
-    xlEditOrig = raw;
-    inp.value = initial != null ? initial : raw;
-    inp.focus({preventScroll:true});
-    const end = inp.value.length; inp.setSelectionRange(end, end);
-  }
-  const coarse = () => window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
-  function xlAfterEnter(dc, dr){
-    xlCommit();
-    xlSelect(xlSel.c + dc, xlSel.r + dr);
-    if(coarse()) xlStartEdit(); else $("xlWrap").focus({preventScroll:true});
-  }
-  function xlInsertRef(c, r, extend){
-    const inp = $("xlInput"), ref = XL.addr(c, r);
-    let v = inp.value, s = inp.selectionStart, e = inp.selectionEnd;
-    if(extend && xlInsertRef.last && v.slice(xlInsertRef.last.s, xlInsertRef.last.e) === xlInsertRef.last.ref){
-      const nr = xlInsertRef.last.ref.split(":")[0] + ":" + ref;
-      v = v.slice(0, xlInsertRef.last.s) + nr + v.slice(xlInsertRef.last.e);
-      xlInsertRef.last = {s: xlInsertRef.last.s, e: xlInsertRef.last.s + nr.length, ref: nr};
-    } else {
-      if(xlInsertRef.last && xlInsertRef.last.e === s && v.slice(xlInsertRef.last.s, xlInsertRef.last.e) === xlInsertRef.last.ref){ s = xlInsertRef.last.s; }
-      v = v.slice(0, s) + ref + v.slice(e);
-      xlInsertRef.last = {s, e: s + ref.length, ref};
-    }
-    inp.value = v; inp.focus({preventScroll:true}); inp.setSelectionRange(xlInsertRef.last.e, xlInsertRef.last.e);
-  }
-  function xlAutoSum(){
-    const sh = xlSheet(), g = xlRange();
-    const isNum = (c, r) => { const v = xlCell(c, r); return typeof v === "number"; };
-    if(g.c1 !== g.c2 || g.r1 !== g.r2){
-      const r = g.r2 + 1;
-      if(r >= sh.rows) sh.rows = r + 1;
-      for(let c = g.c1; c <= g.c2; c++) xlSetRaw(XL.addr(c, r), "=SOMMA(" + XL.addr(c, g.r1) + ":" + XL.addr(c, g.r2) + ")");
-      save(); renderSheets(); xlSelect(g.c1, r); return;
-    }
-    const {c, r} = xlSel;
-    let r0 = r - 1; while(r0 >= 0 && isNum(c, r0)) r0--;
-    if(r0 < r - 1){ xlSetRaw(XL.addr(c, r), "=SOMMA(" + XL.addr(c, r0 + 1) + ":" + XL.addr(c, r - 1) + ")"); save(); renderSheets(); return; }
-    let c0 = c - 1; while(c0 >= 0 && isNum(c0, r)) c0--;
-    if(c0 < c - 1){ xlSetRaw(XL.addr(c, r), "=SOMMA(" + XL.addr(c0 + 1, r) + ":" + XL.addr(c - 1, r) + ")"); save(); renderSheets(); return; }
-    xlStartEdit("=SOMMA()"); const inp = $("xlInput"); inp.setSelectionRange(7, 7);
-  }
-  function xlToggleFmt(key, val){
-    const sh = xlSheet(), a0 = XL.addr(xlSel.c, xlSel.r), cur = (sh.fmt[a0] || {})[key];
-    const nv = key === "b" ? !cur : (cur === val ? undefined : val);
-    xlEach((c, r) => {
-      const a = XL.addr(c, r), f = Object.assign({}, sh.fmt[a]);
-      if(nv) f[key] = nv; else delete f[key];
-      if(Object.keys(f).length) sh.fmt[a] = f; else delete sh.fmt[a];
-    });
-    save(); renderSheets();
-  }
-  function xlClearSel(){ const sh = xlSheet(); xlEach((c, r) => { delete sh.cells[XL.addr(c, r)]; }); save(); renderSheets(); }
-  function xlRenameSheet(){
-    const sh = xlSheet(); const n = prompt("Nome del foglio:", sh.name);
-    if(n && n.trim()){ sh.name = n.trim().slice(0, 40); save(); renderSheets(); }
-  }
-  function xlToTSV(){
-    const sh = xlSheet(), g = xlRange(), rows = [];
-    for(let r = g.r1; r <= g.r2; r++){ const row = []; for(let c = g.c1; c <= g.c2; c++) row.push((sh.cells[XL.addr(c, r)] || "").replace(/[\t\n]/g, " ")); rows.push(row.join("\t")); }
-    return rows.join("\n");
-  }
-  function xlPasteTSV(text){
-    const sh = xlSheet();
-    const rows = text.replace(/\r/g, "").replace(/\n$/, "").split("\n").map(l => l.split("\t"));
-    rows.forEach((row, i) => row.forEach((val, j) => {
-      const c = xlSel.c + j, r = xlSel.r + i;
-      if(c >= sh.cols) sh.cols = Math.min(52, c + 1);
-      if(r >= sh.rows) sh.rows = r + 1;
-      if(c < sh.cols) xlSetRaw(XL.addr(c, r), val);
-    }));
-    const w = Math.max(...rows.map(x => x.length));
-    xlAnchor = {c: Math.min(sh.cols - 1, xlSel.c + w - 1), r: xlSel.r + rows.length - 1};
-    save(); renderSheets();
-    toast("Incollate " + rows.length + (rows.length === 1 ? " riga" : " righe"));
-  }
-  function xlCSV(){
-    const sh = xlSheet(), cell = XL.evaluator(sh);
-    let maxR = 0, maxC = 0;
-    Object.keys(sh.cells).forEach(a => { const p = XL.parseRef(a); if(p){ maxR = Math.max(maxR, p.r); maxC = Math.max(maxC, p.c); } });
-    const lines = [];
-    for(let r = 0; r <= maxR; r++){
-      const row = [];
-      for(let c = 0; c <= maxC; c++){
-        const v = cell(c, r);
-        const s = typeof v === "number" ? String(Math.round(v * 1e9) / 1e9).replace(".", ",") : XL.show(v);
-        row.push('"' + s.replace(/"/g, '""') + '"');
-      }
-      lines.push(row.join(";"));
-    }
-    download((sh.name || "foglio").replace(/[^\w\-àèéìòù ]/gi, "").trim() + ".csv", "\ufeff" + lines.join("\n"), "text/csv;charset=utf-8");
-  }
+  function openListsEd(){ renderListsEd(); $("listsEd").hidden = false; document.body.style.overflow = "hidden"; $("listsDone").focus(); }
+  function closeListsEd(){ if($("listsEd").hidden) return; $("listsEd").hidden = true; document.body.style.overflow = ""; refreshLists(); renderAll(); }
 
   // ================= PANORAMICA PERSONALIZZABILE =================
   const HOME_PANELS = [
@@ -3240,6 +2979,14 @@ nav.tabs svg,.ls{display:none}
 
   // ---------- Eventi ----------
   // Panoramica personalizzabile e modulo movimenti
+  $("txCancel").addEventListener("click", cancelEditTx);
+  $("txDelete").addEventListener("click", ()=>{
+    const t = editingTx; if(!t) return;
+    const idx = state.tx.indexOf(t); cancelEditTx();
+    if(idx < 0) return;
+    state.tx.splice(idx, 1); save(); renderAll();
+    toast("Movimento eliminato", ()=>{ state.tx.splice(idx, 0, t); save(); renderAll(); });
+  });
   $("ovCustomize").addEventListener("click", openHomeEd);
   $("homeEdDone").addEventListener("click", closeHomeEd);
   $("homeEd").addEventListener("click", e => { if(e.target === $("homeEd")) closeHomeEd(); });
@@ -3249,81 +2996,9 @@ nav.tabs svg,.ls{display:none}
     const p = $("addMov"), o = p.classList.toggle("open");
     $("addMovToggle").setAttribute("aria-expanded", String(o));
     $("addMovToggle").textContent = o ? "Chiudi" : "＋ Nuovo movimento";
+    if(!o && editingTx) cancelEditTx();
     if(o) $("fAmount").focus({preventScroll:true});
   });
-
-  // Fogli
-  (function(){
-    const wrap = $("xlWrap"), inp = $("xlInput");
-    const cellFrom = e => { const td = e.target.closest && e.target.closest("#xlGrid td"); return td ? {c:+td.dataset.c, r:+td.dataset.r} : null; };
-    wrap.addEventListener("mousedown", e => {
-      const p = cellFrom(e); if(!p) return;
-      const formulaMode = document.activeElement === inp && inp.value.trim().startsWith("=") && xlEditOrig !== null;
-      if(formulaMode){ e.preventDefault(); xlInsertRef(p.c, p.r, e.shiftKey); return; }
-      xlCommit();
-      const again = p.c === xlSel.c && p.r === xlSel.r && xlAnchor.c === xlSel.c && xlAnchor.r === xlSel.r;
-      xlSelect(p.c, p.r, e.shiftKey);
-      xlDrag = !e.shiftKey && e.button === 0;
-      if(again && coarse()){ e.preventDefault(); xlStartEdit(); }
-    });
-    wrap.addEventListener("mouseover", e => { if(!xlDrag) return; const p = cellFrom(e); if(p){ xlSel = p; xlPaintSel(); } });
-    document.addEventListener("mouseup", ()=>{ xlDrag = false; });
-    wrap.addEventListener("dblclick", e => { if(cellFrom(e)) xlStartEdit(); });
-    wrap.addEventListener("keydown", e => {
-      if(e.target !== wrap) return;
-      const k = e.key, ctrl = e.ctrlKey || e.metaKey;
-      const mv = {ArrowUp:[0,-1], ArrowDown:[0,1], ArrowLeft:[-1,0], ArrowRight:[1,0]}[k];
-      if(mv){ e.preventDefault(); if(e.shiftKey){ const s = xlSheet(); xlSel = {c:Math.max(0, Math.min(s.cols - 1, xlSel.c + mv[0])), r:Math.max(0, Math.min(s.rows - 1, xlSel.r + mv[1]))}; xlPaintSel(); xlScrollIntoView(); } else xlSelect(xlSel.c + mv[0], xlSel.r + mv[1]); return; }
-      if(k === "Tab"){ e.preventDefault(); xlSelect(xlSel.c + (e.shiftKey ? -1 : 1), xlSel.r); return; }
-      if(k === "Enter" || k === "F2"){ e.preventDefault(); xlStartEdit(); return; }
-      if(k === "Delete" || k === "Backspace"){ e.preventDefault(); xlClearSel(); return; }
-      if(ctrl && (k === "b" || k === "B")){ e.preventDefault(); xlToggleFmt("b"); return; }
-      if(!ctrl && !e.altKey && k.length === 1){ e.preventDefault(); xlStartEdit(k); }
-    });
-    inp.addEventListener("focus", ()=>{ if(xlEditOrig === null) xlEditOrig = xlSheet().cells[XL.addr(xlSel.c, xlSel.r)] || ""; xlInsertRef.last = null; });
-    inp.addEventListener("input", ()=>{ xlInsertRef.last = null; });
-    inp.addEventListener("keydown", e => {
-      if(e.key === "Enter"){ e.preventDefault(); xlAfterEnter(0, e.shiftKey ? -1 : 1); }
-      else if(e.key === "Tab"){ e.preventDefault(); xlAfterEnter(e.shiftKey ? -1 : 1, 0); }
-      else if(e.key === "Escape"){ e.preventDefault(); inp.value = xlEditOrig !== null ? xlEditOrig : inp.value; xlEditOrig = null; wrap.focus({preventScroll:true}); }
-    });
-    inp.addEventListener("blur", ()=>{ setTimeout(()=>{ if(document.activeElement !== inp) xlCommit(); }, 0); });
-    const keep = b => b.addEventListener("mousedown", e => e.preventDefault());
-    ["xlBold","xlEur","xlPct","xlSum","xlClear"].forEach(id => keep($(id)));
-    $("xlBold").addEventListener("click", ()=>{ xlCommit(); xlToggleFmt("b"); });
-    $("xlEur").addEventListener("click", ()=>{ xlCommit(); xlToggleFmt("f", "eur"); });
-    $("xlPct").addEventListener("click", ()=>{ xlCommit(); xlToggleFmt("f", "pct"); });
-    $("xlSum").addEventListener("click", ()=>{ xlCommit(); xlAutoSum(); });
-    $("xlClear").addEventListener("click", ()=>{ xlEditOrig = null; inp.blur(); xlClearSel(); });
-    $("xlAddRows").addEventListener("click", ()=>{ xlSheet().rows += 10; save(); renderSheets(); });
-    $("xlAddCol").addEventListener("click", ()=>{ const s = xlSheet(); if(s.cols >= 52){ toast("Hai raggiunto il massimo di colonne"); return; } s.cols += 1; save(); renderSheets(); $("xlWrap").scrollLeft = 1e6; });
-    $("xlCsv").addEventListener("click", xlCSV);
-    $("xlRename").addEventListener("click", xlRenameSheet);
-    $("xlDel").addEventListener("click", ()=>{
-      const s = xlSheet();
-      if(!confirm("Eliminare il foglio «" + s.name + "» e tutto il suo contenuto?")) return;
-      const idx = state.sheets.indexOf(s); state.sheets.splice(idx, 1);
-      const ph = state.sheets.length ? null : xlNewSheet("Foglio 1");
-      xlActive = state.sheets[Math.max(0, idx - 1)].id; save(); renderSheets();
-      toast("Foglio eliminato", ()=>{ if(ph && !Object.keys(ph.cells).length) state.sheets = state.sheets.filter(x => x !== ph); state.sheets.splice(idx, 0, s); xlActive = s.id; save(); renderSheets(); });
-    });
-    document.addEventListener("copy", e => {
-      if(currentView !== "fogli" || document.activeElement === inp || $("login").hidden === false) return;
-      if(!e.clipboardData) return;
-      e.clipboardData.setData("text/plain", xlToTSV()); e.preventDefault();
-    });
-    document.addEventListener("cut", e => {
-      if(currentView !== "fogli" || document.activeElement === inp || !e.clipboardData) return;
-      e.clipboardData.setData("text/plain", xlToTSV()); e.preventDefault(); xlClearSel();
-    });
-    document.addEventListener("paste", e => {
-      if(currentView !== "fogli" || document.activeElement === inp || !e.clipboardData) return;
-      const text = e.clipboardData.getData("text/plain"); if(!text) return;
-      e.preventDefault();
-      if(!text.includes("\t") && !text.includes("\n")){ xlSetRaw(XL.addr(xlSel.c, xlSel.r), text); save(); renderSheets(); return; }
-      xlPasteTSV(text);
-    });
-  })();
 
   // Abitudini
   HB_EMOJI.forEach(em => { const b = document.createElement("button"); b.type = "button"; b.textContent = em; b.setAttribute("aria-label","Usa " + em); b.addEventListener("click", ()=>{ $("hbEmoji").value = em; }); $("hbEmojiOpts").appendChild(b); });
@@ -3366,8 +3041,7 @@ nav.tabs svg,.ls{display:none}
   document.addEventListener("keydown", e => { if(e.key === "Escape" && !$("noteEd").hidden) closeNote(); });
 
   // Agenda
-  OUT_CATS.forEach(c => { const o = document.createElement("option"); o.textContent = c; $("tCat").appendChild(o); });
-  $("tCat").value = "Bollette";
+  fillSelect($("tCat"), outCats(), null, "Bollette");
   $("tSave").addEventListener("click", saveTask);
   $("tTitle").addEventListener("keydown", e => { if(e.key === "Enter") saveTask(); });
   $("tAmount").addEventListener("input", syncTaskAmountUI);
@@ -3401,7 +3075,13 @@ nav.tabs svg,.ls{display:none}
   cardColor = CARD_COLORS[0];
 
   // Conti
-  ["fAcc","fltAcc"].forEach(id => ACCOUNTS.forEach(a => { const o = document.createElement("option"); o.value = a; o.textContent = a; $(id).appendChild(o); }));
+  refreshLists();
+  $("fCat").addEventListener("change", ()=>{ if($("fCat").value === NEW) askNew(kind === "in" ? "in" : "out", $("fCat")); });
+  $("fAcc").addEventListener("change", ()=>{ if($("fAcc").value === NEW) askNew("acc", $("fAcc")); });
+  document.querySelectorAll(".openLists").forEach(b => b.addEventListener("click", openListsEd));
+  $("listsDone").addEventListener("click", closeListsEd);
+  $("listsEd").addEventListener("click", e => { if(e.target === $("listsEd")) closeListsEd(); });
+  document.addEventListener("keydown", e => { if(e.key === "Escape" && !$("listsEd").hidden) closeListsEd(); });
   ["fltKind","fltAcc"].forEach(id => $(id).addEventListener("change", ()=> renderTx(monthTx(ym(view)))));
   // Dati
   $("demoBtn").addEventListener("click", loadDemo);
